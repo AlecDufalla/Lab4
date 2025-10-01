@@ -15,10 +15,25 @@
 #include "pin_mux.h"
 #include "clock_config.h"
 #include "fsl_debug_console.h"
+#include "fsl_pint.h"
 /* TODO: insert other include files here. */
 
 /* TODO: insert other definitions and declarations here. */
+void ButtonInt(pint_pin_int_t pintr, pint_status_t *pmatch_status){
+	static int press = 1;
 
+
+	printf("The button has been pressed %d time(s) \n", press);
+
+	press++;
+
+	if(press > 10){
+		GPIO_PortToggle(GPIO, BOARD_LED_BLUE_GPIO_PORT, 1u << BOARD_LED_BLUE_GPIO_PIN);
+	}
+
+	return;
+
+}
 /*
  * @brief   Application entry point.
  */
@@ -34,6 +49,7 @@ int main(void) {
 #endif
 
     PRINTF("Hello World\r\n");
+
 
     /* Force the counter to be placed into memory. */
     volatile static int i = 0 ;
